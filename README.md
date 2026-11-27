@@ -2,7 +2,11 @@
 
 Local Windows task manager: full hardware map, live performance, processes,
 startup apps and services, plus an optimizer that can apply its suggestions
-(with confirmation and undo).
+(with confirmation and undo). Developed by Lior Yas.
+
+**How it works:** see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the architecture and design review.
+
+![Architecture overview](docs/architecture.svg)
 
 ## Run
 

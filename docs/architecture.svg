@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="Segoe UI Variable Text, Segoe UI, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">AI Task Manager architecture</title>
+  <desc id="d">A sandboxed React renderer talks through a preload allow-list to the Electron main process, which samples Windows performance counters, reads hardware, and applies optimizations through PowerShell, logging every change for undo.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .h1 { font-size: 22px; font-weight: 700; fill: #1d1d1f; }
+    .h2 { font-size: 15px; font-weight: 600; fill: #1d1d1f; }
+    .t  { font-size: 13px; font-weight: 600; fill: #1d1d1f; }
+    .s  { font-size: 11.5px; fill: #6e6e73; }
+    .lbl { font-size: 11px; fill: #6e6e73; }
+    .mod { fill: #ffffff; stroke: rgba(0,0,0,0.12); stroke-width: 1; }
+    .ren { fill: #eef5ff; stroke: #2a78d6; }
+    .pre { fill: #f4f4f6; stroke: #8e8e93; }
+    .mai { fill: #f3f1ff; stroke: #6250d6; }
+    .win { fill: #eaf7f1; stroke: #1baf7a; }
+    .sto { fill: #fff5ea; stroke: #eb6834; }
+    .wire { stroke: #8e8e93; stroke-width: 1.6; fill: none; }
+    .arrow { fill: #8e8e93; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1c1c1e; }
+      .h1, .h2, .t { fill: #f5f5f7; }
+      .s, .lbl { fill: #a1a1a6; }
+      .mod { fill: #2a2a2d; stroke: rgba(255,255,255,0.14); }
+      .ren { fill: #17263a; stroke: #3987e5; }
+      .pre { fill: #262628; stroke: #8e8e93; }
+      .mai { fill: #221f3a; stroke: #9085e9; }
+      .win { fill: #13291f; stroke: #199e70; }
+      .sto { fill: #33231a; stroke: #d95926; }
+      .wire { stroke: #8e8e93; }
+      .arrow { fill: #8e8e93; }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="arrow"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="780"/>
+  <text class="h1" x="40" y="46">AI Task Manager: architecture</text>
+  <text class="s" x="40" y="68">Electron app · the UI asks, the main process validates and acts · every change is confirmed, logged and undoable</text>
+
+  <!-- Renderer -->
+  <rect class="ren" x="40" y="90" width="290" height="560" rx="14" stroke-width="1.5"/>
+  <text class="h2" x="58" y="118">Renderer · React UI</text>
+  <text class="s" x="58" y="136">Sandboxed: no direct system access</text>
+  <rect class="mod" x="58" y="150" width="254" height="250" rx="9"/>
+  <text class="t" x="72" y="174">Pages</text>
+  <text class="s" x="72" y="198">Overview</text>
+  <text class="s" x="72" y="219">Performance (live charts)</text>
+  <text class="s" x="72" y="240">Processes (by app, icons)</text>
+  <text class="s" x="72" y="261">Startup &amp; Services</text>
+  <text class="s" x="72" y="282">System (hardware map)</text>
+  <text class="s" x="72" y="303">About</text>
+  <text class="s" x="72" y="324">Optimize (suggestions, history)</text>
+  <text class="s" x="72" y="345">Settings (theme, admin)</text>
+  <text class="s" x="72" y="378">src/pages/*.jsx</text>
+  <rect class="mod" x="58" y="415" width="254" height="100" rx="9"/>
+  <text class="t" x="72" y="439">store.jsx</text>
+  <text class="s" x="72" y="461">Live state · confirmation sheet</text>
+  <text class="s" x="72" y="481">Toasts with Undo · suggestions</text>
+  <rect class="mod" x="58" y="530" width="254" height="100" rx="9"/>
+  <text class="t" x="72" y="554">components.jsx · styles.css</text>
+  <text class="s" x="72" y="576">SVG charts, meters, menus, app icons</text>
+  <text class="s" x="72" y="596">Light / dark design tokens</text>
+
+  <!-- Preload -->
+  <rect class="pre" x="380" y="250" width="150" height="240" rx="14" stroke-width="1.5"/>
+  <text class="h2" x="398" y="280">preload.js</text>
+  <text class="s" x="398" y="302">The only bridge</text>
+  <text class="s" x="398" y="330">window.api.*</text>
+  <text class="s" x="398" y="350">allow-list of</text>
+  <text class="s" x="398" y="370">functions; no</text>
+  <text class="s" x="398" y="390">Node access in</text>
+  <text class="s" x="398" y="410">the UI</text>
+  <text class="s" x="398" y="462">contextIsolation</text>
+
+  <!-- Renderer <-> Preload -->
+  <text class="lbl" x="355" y="318" text-anchor="middle">invoke</text>
+  <line class="wire" x1="332" y1="326" x2="376" y2="326" marker-end="url(#a)"/>
+  <line class="wire" x1="376" y1="380" x2="334" y2="380" marker-end="url(#a)"/>
+  <text class="lbl" x="355" y="398" text-anchor="middle">push</text>
+
+  <!-- Preload <-> Main -->
+  <text class="lbl" x="555" y="318" text-anchor="middle">IPC</text>
+  <line class="wire" x1="532" y1="326" x2="576" y2="326" marker-end="url(#a)"/>
+  <line class="wire" x1="576" y1="380" x2="534" y2="380" marker-end="url(#a)"/>
+
+  <!-- Main -->
+  <rect class="mai" x="580" y="90" width="300" height="560" rx="14" stroke-width="1.5"/>
+  <text class="h2" x="598" y="118">Main process · Node.js</text>
+  <text class="s" x="598" y="136">Full access · validates every request</text>
+  <rect class="mod" x="600" y="150" width="260" height="58" rx="9"/>
+  <text class="t" x="614" y="174">main.js</text>
+  <text class="s" x="614" y="194">Window, tray, IPC handlers</text>
+  <rect class="mod" x="600" y="220" width="260" height="58" rx="9"/>
+  <text class="t" x="614" y="244">metrics.js</text>
+  <text class="s" x="614" y="264">1 s CPU · 1.5 s system · 2.5 s processes</text>
+  <rect class="mod" x="600" y="290" width="260" height="58" rx="9"/>
+  <text class="t" x="614" y="314">specs.js</text>
+  <text class="s" x="614" y="334">Hardware &amp; OS inventory</text>
+  <rect class="mod" x="600" y="360" width="260" height="58" rx="9"/>
+  <text class="t" x="614" y="384">optimizer.js</text>
+  <text class="s" x="614" y="404">Rules · validated actions · undo log</text>
+  <rect class="mod" x="600" y="430" width="260" height="130" rx="9"/>
+  <text class="t" x="614" y="454">ps.js · PowerShell</text>
+  <text class="s" x="614" y="478">Persistent worker (live queries)</text>
+  <text class="s" x="614" y="499">One-off runner (actions)</text>
+  <text class="s" x="614" y="520">Elevated runner (UAC per action)</text>
+  <text class="s" x="614" y="544">Params as base64 JSON, no injection</text>
+  <rect class="mod" x="600" y="572" width="260" height="58" rx="9"/>
+  <text class="t" x="614" y="596">icons.js</text>
+  <text class="s" x="614" y="616">Real app icons, cached</text>
+
+  <!-- Windows -->
+  <rect class="win" x="930" y="90" width="230" height="560" rx="14" stroke-width="1.5"/>
+  <text class="h2" x="948" y="118">Windows</text>
+  <text class="s" x="948" y="136">What the app reads and changes</text>
+  <rect class="mod" x="945" y="150" width="200" height="82" rx="9"/>
+  <text class="t" x="959" y="176">Performance counters</text>
+  <text class="s" x="959" y="198">CPU, memory, disk, net,</text>
+  <text class="s" x="959" y="216">GPU, processes (CIM)</text>
+  <rect class="mod" x="945" y="244" width="200" height="82" rx="9"/>
+  <text class="t" x="959" y="270">Registry · Startup</text>
+  <text class="s" x="959" y="292">Run keys, startup folders,</text>
+  <text class="s" x="959" y="310">StartupApproved flags</text>
+  <rect class="mod" x="945" y="338" width="200" height="82" rx="9"/>
+  <text class="t" x="959" y="364">Service Control Mgr</text>
+  <text class="s" x="959" y="386">Start / stop services,</text>
+  <text class="s" x="959" y="404">startup type</text>
+  <rect class="mod" x="945" y="432" width="200" height="82" rx="9"/>
+  <text class="t" x="959" y="458">powercfg · Win32 API</text>
+  <text class="s" x="959" y="480">Power plans, priority,</text>
+  <text class="s" x="959" y="498">memory trim, end process</text>
+  <rect class="mod" x="945" y="565" width="200" height="70" rx="9"/>
+  <text class="t" x="959" y="591">App files</text>
+  <text class="s" x="959" y="611">.exe · Store app logos · .lnk</text>
+
+  <!-- ps.js bus to Windows -->
+  <polyline class="wire" points="862,495 895,495 895,191"/>
+  <line class="wire" x1="895" y1="191" x2="941" y2="191" marker-end="url(#a)"/>
+  <line class="wire" x1="895" y1="285" x2="941" y2="285" marker-end="url(#a)"/>
+  <line class="wire" x1="895" y1="379" x2="941" y2="379" marker-end="url(#a)"/>
+  <line class="wire" x1="895" y1="473" x2="941" y2="473" marker-end="url(#a)"/>
+  <line class="wire" x1="862" y1="600" x2="941" y2="600" marker-end="url(#a)"/>
+
+  <!-- Storage -->
+  <line class="wire" x1="730" y1="652" x2="730" y2="684" marker-end="url(#a)"/>
+  <ellipse class="sto" cx="730" cy="694" rx="120" ry="10" stroke-width="1.5"/>
+  <path class="sto" d="M610,694 L610,742 A120,10 0 0 0 850,742 L850,694" stroke-width="1.5"/>
+  <ellipse class="sto" cx="730" cy="694" rx="120" ry="10" stroke-width="1.5"/>
+  <text class="t" x="730" y="724" text-anchor="middle">%APPDATA% · history.json</text>
+  <text class="s" x="730" y="742" text-anchor="middle">Applied changes + their undo</text>
+
+  <!-- Legend -->
+  <text class="s" x="40" y="700">Principles</text>
+  <text class="s" x="40" y="720">• Nothing leaves the PC · no telemetry</text>
+  <text class="s" x="40" y="738">• Protected list: system, security, VPN, IT agents</text>
+  <text class="s" x="40" y="756">• Admin only per action, via Windows UAC</text>
+</svg>
