@@ -39,8 +39,8 @@ export default function Settings({ theme, setTheme }) {
           </ul>
         </div>
         <div className="card">
-          <div className="card-title">About</div>
-          <div className="hint">AI Task Manager 1.0 · Electron, React, systeminformation. Close the window to keep it in the tray; quit from the tray icon.</div>
+          <div className="card-title">Window</div>
+          <div className="hint">Closing the window keeps AI Task Manager running in the tray. To quit, right-click the tray icon and choose Quit. Version and developer details are on the About page.</div>
         </div>
       </div>
     </>

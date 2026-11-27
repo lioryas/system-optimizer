@@ -90,6 +90,22 @@ app.whenReady().then(async () => {
   handle('icons', (paths) => getIcons(paths));
   handle('setTheme', (mode) => { nativeTheme.themeSource = ['light', 'dark', 'system'].includes(mode) ? mode : 'system'; syncTitleBar(); return nativeTheme.shouldUseDarkColors; });
   handle('revealPath', (p) => { if (typeof p === 'string' && p) shell.showItemInFolder(p); });
+  handle('appInfo', () => {
+    const pkg = require('../package.json');
+    return {
+      name: pkg.productName || app.getName(), version: app.getVersion(), description: pkg.description,
+      author: typeof pkg.author === 'object' ? pkg.author.name : pkg.author,
+      copyright: pkg.build?.copyright, packaged: app.isPackaged,
+      electron: process.versions.electron, chrome: process.versions.chrome, node: process.versions.node,
+      os: `${process.getSystemVersion()} ${process.arch}`, dataDir: app.getPath('userData'),
+    };
+  });
+  // Only the developer's profile sites may be opened from the About page.
+  handle('openExternal', (url) => {
+    if (typeof url === 'string' && /^https:\/\/(www\.)?(linkedin\.com|github\.com)\//i.test(url)) return shell.openExternal(url);
+    throw new Error('Link not allowed');
+  });
+  handle('openDataFolder', () => shell.openPath(app.getPath('userData')));
   handle('searchOnline', (q) => { if (typeof q === 'string' && q.length < 200) shell.openExternal('https://www.bing.com/search?q=' + encodeURIComponent(q + ' process')); });
   handle('restartAsAdmin', async () => {
     const exe = process.execPath;

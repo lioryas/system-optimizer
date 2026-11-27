@@ -9,6 +9,7 @@ import Services from './pages/Services';
 import System from './pages/System';
 import Optimize from './pages/Optimize';
 import Settings from './pages/Settings';
+import About from './pages/About';
 
 const NAV = [
   { group: 'Monitor', items: [
@@ -17,6 +18,7 @@ const NAV = [
     { id: 'processes', label: 'Processes', icon: 'processes' },
     { id: 'services', label: 'Startup & Services', icon: 'services' },
     { id: 'system', label: 'System', icon: 'system' },
+    { id: 'about', label: 'About', icon: 'about' },
   ] },
   { group: 'Improve', items: [{ id: 'optimize', label: 'Optimize', icon: 'optimize' }] },
   { group: '', items: [{ id: 'settings', label: 'Settings', icon: 'settings' }] },
@@ -51,7 +53,7 @@ function Shell({ theme, setTheme }) {
   const memPct = live ? (100 * live.mem.used) / live.mem.total : 0;
 
   const props = { go, sub: subs[page], setSub };
-  const Page = { overview: Overview, performance: Performance, processes: Processes, services: Services, system: System, optimize: Optimize, settings: Settings }[page];
+  const Page = { overview: Overview, performance: Performance, processes: Processes, services: Services, system: System, optimize: Optimize, settings: Settings, about: About }[page];
 
   return (
     <div className="app">
