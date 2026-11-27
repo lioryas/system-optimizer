@@ -1,0 +1,68 @@
+{
+  "name": "ai-taskmanager",
+  "version": "1.0.0",
+  "description": "Local task manager with hardware map, live monitoring and safe one-click optimizations",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k -n vite,app \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV=1 electron .\"",
+    "build": "vite build",
+    "start": "vite build && electron .",
+    "app": "electron .",
+    "dist": "vite build && electron-builder --win nsis --x64"
+  },
+  "keywords": [],
+  "author": "AI Task Manager",
+  "license": "ISC",
+  "dependencies": {
+    "systeminformation": "^5.33.26"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.0.7",
+    "cross-env": "^10.1.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.0",
+    "wait-on": "^9.5.1"
+  },
+  "productName": "AI Task Manager",
+  "private": true,
+  "build": {
+    "appId": "com.local.aitaskmanager",
+    "productName": "AI Task Manager",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      
+      "dist/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI Task Manager",
+      "uninstallDisplayName": "AI Task Manager",
+      "artifactName": "AI-Task-Manager-Setup-${version}.${ext}"
+    }
+  }
+}

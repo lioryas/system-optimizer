@@ -1,0 +1,18 @@
+# Dependencies (reinstall with: npm install)
+node_modules/
+
+# Build outputs (rebuild with: npm run build / npm run dist)
+dist/
+release/
+
+# Logs and OS clutter
+*.log
+npm-debug.log*
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local editor / Claude settings
+.vscode/
+.idea/
+.claude/settings.local.json
