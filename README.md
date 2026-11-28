@@ -5,6 +5,18 @@ startup apps and services, plus an optimizer that can apply its suggestions
 (with confirmation and undo). Designed and developed by Lior Yas, built with
 [Claude Code](https://claude.com/claude-code) as an AI pair programmer.
 
+**[⬇ Download the latest Windows installer](https://github.com/lioryas/system-optimizer/releases/latest)** (Windows 10/11, x64)
+
+## Screenshots
+
+| Overview | Performance |
+|---|---|
+| ![Overview: live CPU, memory, disk and GPU, top apps by memory](docs/screenshots/overview-dark.png) | ![Performance: live charts per resource and per CPU core](docs/screenshots/performance-light.png) |
+| **Optimize** | **About** |
+| ![Optimize: suggestions with risk level and expected gain, each one undoable](docs/screenshots/optimize-dark.png) | ![About: version, developer and links](docs/screenshots/about-light.png) |
+
+<sub>Light and dark themes shown. The computer name and one security agent are blurred in the Overview screenshot.</sub>
+
 **How it works:** see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the architecture and design review.
 
 ![Architecture overview](docs/architecture.svg)
