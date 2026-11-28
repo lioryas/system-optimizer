@@ -40,3 +40,10 @@ trimming or startup removal. Suggested services go to *Manual*, never *Disabled*
 - `src/`: React UI (pages in `src/pages`)
 
 Screenshot mode for checking the UI: set `AITM_SNAP=<folder>` and run `npx electron .`.
+
+## License
+
+Copyright © 2026 Lior Yas. **All rights reserved.** The code is published for viewing only.
+Installing and using the released app for personal use is fine. Any other use (copying,
+modifying, redistributing) requires permission. Contact me on
+[LinkedIn](https://www.linkedin.com/in/lior-yas/). See [LICENSE](LICENSE).
