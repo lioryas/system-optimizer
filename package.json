@@ -16,6 +16,11 @@
     "url": "https://www.linkedin.com/in/lior-yas/"
   },
   "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://github.com/lioryas/system-optimizer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lioryas/system-optimizer.git"
+  },
   "dependencies": {
     "systeminformation": "^5.33.26"
   },

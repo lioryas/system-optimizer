@@ -3,5 +3,5 @@
 export const DEVELOPER = {
   name: 'Lior Yas',
   linkedin: 'https://www.linkedin.com/in/lior-yas/',
-  github: '',
+  github: 'https://github.com/lioryas/system-optimizer',
 };
