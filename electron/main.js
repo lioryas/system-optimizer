@@ -9,7 +9,7 @@ const { getIcons } = require('./icons');
 
 const DEV = !!process.env.VITE_DEV;
 // Screenshot mode uses its own profile so it can run beside a normal instance.
-if (process.env.AITM_SNAP) app.setPath('userData', path.join(process.env.AITM_SNAP, 'profile'));
+if (process.env.SYSOPT_SNAP) app.setPath('userData', path.join(process.env.SYSOPT_SNAP, 'profile'));
 if (!app.requestSingleInstanceLock()) { app.quit(); }
 
 let win, tray, worker, metrics, optimizer, specsCache = null;
@@ -17,7 +17,7 @@ let win, tray, worker, metrics, optimizer, specsCache = null;
 function createWindow() {
   win = new BrowserWindow({
     width: 1320, height: 860, minWidth: 980, minHeight: 640,
-    title: 'AI Task Manager',
+    title: 'System Optimizer',
     backgroundColor: '#00000000',
     backgroundMaterial: 'mica',
     titleBarStyle: 'hidden',
@@ -28,9 +28,9 @@ function createWindow() {
   });
   win.once('ready-to-show', () => {
     win.show();
-    if (process.env.AITM_SNAP) require('./snap')(win, app, process.env.AITM_SNAP);
+    if (process.env.SYSOPT_SNAP) require('./snap')(win, app, process.env.SYSOPT_SNAP);
   });
-  win.webContents.on('console-message', (e) => { if (process.env.AITM_SNAP && (e.level === 'error' || e.level === 'warning')) console.log('[renderer]', e.message); });
+  win.webContents.on('console-message', (e) => { if (process.env.SYSOPT_SNAP && (e.level === 'error' || e.level === 'warning')) console.log('[renderer]', e.message); });
   if (DEV) win.loadURL('http://localhost:5173');
   else win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
@@ -45,14 +45,14 @@ function syncTitleBar() {
 function createTray() {
   const icon = nativeImage.createFromPath(path.join(__dirname, '..', 'assets', 'icon.png')).resize({ width: 16, height: 16 });
   tray = new Tray(icon);
-  tray.setToolTip('AI Task Manager');
+  tray.setToolTip('System Optimizer');
   const update = () => {
     const l = metrics.latest;
-    if (l) tray.setToolTip(`AI Task Manager\nCPU ${l.cpu.toFixed(0)}%  ·  Memory ${((100 * l.mem.used) / l.mem.total).toFixed(0)}%`);
+    if (l) tray.setToolTip(`System Optimizer\nCPU ${l.cpu.toFixed(0)}%  ·  Memory ${((100 * l.mem.used) / l.mem.total).toFixed(0)}%`);
   };
   setInterval(update, 2000);
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Open AI Task Manager', click: () => { win.show(); win.focus(); } },
+    { label: 'Open System Optimizer', click: () => { win.show(); win.focus(); } },
     { type: 'separator' },
     { label: 'Quit', click: () => { app.isQuitting = true; app.quit(); } },
   ]));

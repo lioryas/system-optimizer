@@ -1,8 +1,9 @@
-# AI Task Manager
+# System Optimizer
 
 Local Windows task manager: full hardware map, live performance, processes,
 startup apps and services, plus an optimizer that can apply its suggestions
-(with confirmation and undo). Developed by Lior Yas.
+(with confirmation and undo). Designed and developed by Lior Yas, built with
+[Claude Code](https://claude.com/claude-code) as an AI pair programmer.
 
 **How it works:** see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the architecture and design review.
 
@@ -26,7 +27,7 @@ startup apps and services, plus an optimizer that can apply its suggestions
 | Stop/start service, change startup type | Yes, UAC prompt | Restores previous state and type |
 | Switch power plan | No | Switches back |
 
-History is stored in `%APPDATA%\ai-taskmanager\history.json`.
+History is stored in `%APPDATA%\System Optimizer\history.json`.
 System, security and remote-management agents (Defender, SentinelOne,
 CrowdStrike, Zscaler, Action1, VPN clients…) are never offered for ending,
 trimming or startup removal. Suggested services go to *Manual*, never *Disabled*.
@@ -39,7 +40,7 @@ trimming or startup removal. Suggested services go to *Manual*, never *Disabled*
 - `electron/optimizer.js`: inventories, validated actions, undo log, suggestion rules
 - `src/`: React UI (pages in `src/pages`)
 
-Screenshot mode for checking the UI: set `AITM_SNAP=<folder>` and run `npx electron .`.
+Screenshot mode for checking the UI: set `SYSOPT_SNAP=<folder>` and run `npx electron .`.
 
 ## License
 

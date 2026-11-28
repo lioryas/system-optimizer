@@ -1,4 +1,4 @@
-// Dev-only: AITM_SNAP=<dir> electron .  → screenshots every page in light and
+// Dev-only: SYSOPT_SNAP=<dir> electron .  → screenshots every page in light and
 // dark mode into <dir>, then quits. Used to verify the UI without clicking.
 const fs = require('fs');
 const path = require('path');
@@ -9,8 +9,8 @@ module.exports = async function snap(win, app, dir) {
   fs.mkdirSync(dir, { recursive: true });
   const js = (code) => win.webContents.executeJavaScript(code, true);
   await wait(9000);
-  const pages = (process.env.AITM_PAGES || 'Overview,Performance,Processes,Startup & Services,System,Optimize,Settings').split(',');
-  for (const theme of (process.env.AITM_THEMES || 'light,dark').split(',')) {
+  const pages = (process.env.SYSOPT_PAGES || 'Overview,Performance,Processes,Startup & Services,System,Optimize,Settings').split(',');
+  for (const theme of (process.env.SYSOPT_THEMES || 'light,dark').split(',')) {
     await js(`localStorage.setItem('theme','${theme}'); location.reload()`);
     await wait(7000);
     for (const p of pages) {

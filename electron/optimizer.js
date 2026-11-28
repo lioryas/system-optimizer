@@ -77,7 +77,7 @@ $curGuid = if ($cur -match '([0-9a-fA-F-]{36})') { $Matches[1] } else { $null }
 @(powercfg /list | ForEach-Object { if ($_ -match '([0-9a-fA-F-]{36})\\s+\\((.+?)\\)') { @{ guid=$Matches[1]; name=$Matches[2]; active=($Matches[1] -eq $curGuid) } } })`;
 
 const PS_TRIM = `
-if (-not ('AITM.Mem' -as [type])) { Add-Type -Namespace AITM -Name Mem -MemberDefinition @'
+if (-not ('SysOpt.Mem' -as [type])) { Add-Type -Namespace SysOpt -Name Mem -MemberDefinition @'
 [DllImport("kernel32.dll", SetLastError=true)] public static extern IntPtr OpenProcess(int a, bool b, int pid);
 [DllImport("kernel32.dll")] public static extern bool CloseHandle(IntPtr h);
 [DllImport("psapi.dll")] public static extern bool EmptyWorkingSet(IntPtr h);
@@ -86,10 +86,10 @@ $freed = 0; $ok = 0; $fail = 0
 foreach ($id in $A.pids) {
   try {
     $p = Get-Process -Id $id -ErrorAction Stop; $before = $p.WorkingSet64
-    $h = [AITM.Mem]::OpenProcess(0x0500, $false, $id)
+    $h = [SysOpt.Mem]::OpenProcess(0x0500, $false, $id)
     if ($h -eq [IntPtr]::Zero) { $fail++; continue }
-    if ([AITM.Mem]::EmptyWorkingSet($h)) { $ok++ } else { $fail++ }
-    [void][AITM.Mem]::CloseHandle($h)
+    if ([SysOpt.Mem]::EmptyWorkingSet($h)) { $ok++ } else { $fail++ }
+    [void][SysOpt.Mem]::CloseHandle($h)
     $p.Refresh(); $freed += [math]::Max(0, $before - $p.WorkingSet64)
   } catch { $fail++ }
 }

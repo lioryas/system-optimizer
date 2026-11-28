@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="Segoe UI Variable Text, Segoe UI, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
-  <title id="t">AI Task Manager architecture</title>
+  <title id="t">System Optimizer architecture</title>
   <desc id="d">A sandboxed React renderer talks through a preload allow-list to the Electron main process, which samples Windows performance counters, reads hardware, and applies optimizations through PowerShell, logging every change for undo.</desc>
   <style>
     .bg { fill: #ffffff; }
@@ -37,7 +37,7 @@
   </defs>
 
   <rect class="bg" x="0" y="0" width="1200" height="780"/>
-  <text class="h1" x="40" y="46">AI Task Manager: architecture</text>
+  <text class="h1" x="40" y="46">System Optimizer: architecture</text>
   <text class="s" x="40" y="68">Electron app · the UI asks, the main process validates and acts · every change is confirmed, logged and undoable</text>
 
   <!-- Renderer -->

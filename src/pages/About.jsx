@@ -20,7 +20,7 @@ export default function About() {
       <div className="grid" style={{ maxWidth: 760 }}>
         <div className="card about-hero">
           <div className="about-mark"><Icon name="performance" size={40} stroke={2.2} style={{ color: '#fff' }} /></div>
-          <h2>{info?.name || 'AI Task Manager'}</h2>
+          <h2>{info?.name || 'System Optimizer'}</h2>
           <div className="row-gap" style={{ justifyContent: 'center' }}>
             <span className="pill accent">Version {info?.version || '…'}</span>
             <span className="pill neutral">Windows {info?.os?.split(' ').pop() || ''}</span>
@@ -62,6 +62,7 @@ export default function About() {
         <div className="card">
           <div className="card-title">Built with</div>
           <div className="hint">Electron, React and systeminformation, plus Windows performance counters and PowerShell. All data stays on this PC; the app sends nothing anywhere.</div>
+          <div className="hint" style={{ marginTop: 8 }}>Developed with Claude Code as an AI pair programmer.</div>
         </div>
 
         <div className="hint" style={{ textAlign: 'center', padding: '6px 0 12px' }}>{info?.copyright || `Copyright © 2026 ${DEVELOPER.name}`}. All rights reserved.</div>

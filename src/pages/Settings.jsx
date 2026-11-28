@@ -40,7 +40,7 @@ export default function Settings({ theme, setTheme }) {
         </div>
         <div className="card">
           <div className="card-title">Window</div>
-          <div className="hint">Closing the window keeps AI Task Manager running in the tray. To quit, right-click the tray icon and choose Quit. Version and developer details are on the About page.</div>
+          <div className="hint">Closing the window keeps System Optimizer running in the tray. To quit, right-click the tray icon and choose Quit. Version and developer details are on the About page.</div>
         </div>
       </div>
     </>

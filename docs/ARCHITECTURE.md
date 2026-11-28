@@ -1,6 +1,6 @@
-# AI Task Manager: architecture and design review
+# System Optimizer: architecture and design review
 
-> Version 1.1.0 · Windows 10/11 x64 · Author: Lior Yas
+> Version 1.2.0 · Windows 10/11 x64 · Author: Lior Yas
 > Audience: developers who want to understand, change or review the app.
 
 ![Architecture overview](architecture.svg)
@@ -9,7 +9,7 @@
 
 ## 1. What the app does
 
-AI Task Manager is a local Windows desktop app that:
+System Optimizer is a local Windows desktop app that:
 
 1. **Maps the hardware**: CPU, memory modules, GPU, displays, drives, volumes, network, battery, firmware, TPM.
 2. **Monitors live**: CPU (total and per core), memory composition, disk, network, GPU, and every process grouped by app with its real icon.
@@ -77,7 +77,7 @@ electron/
   specs.js       Hardware/OS inventory (systeminformation + Windows-specific CIM queries)
   optimizer.js   Inventories (services, startup, power plans), action executor, undo log, suggestion rules
   icons.js       Real app icons from .exe / Store app manifests / .lnk targets
-  snap.js        Dev-only screenshot mode (AITM_SNAP=folder), inactive otherwise
+  snap.js        Dev-only screenshot mode (SYSOPT_SNAP=folder), inactive otherwise
 src/
   App.jsx        Shell: sidebar, theme (system/light/dark), page routing
   store.jsx      Shared state: live data, processes, suggestions, confirm sheet, toasts, undo
@@ -205,8 +205,8 @@ Rules run against live data every 20 seconds:
 
 | Where | What |
 |---|---|
-| `%APPDATA%\AI Task Manager\history.json` | Last 500 applied changes, with their undo actions |
-| `%APPDATA%\AI Task Manager\optimizer.json` | Dismissed suggestions |
+| `%APPDATA%\System Optimizer\history.json` | Last 500 applied changes, with their undo actions |
+| `%APPDATA%\System Optimizer\optimizer.json` | Dismissed suggestions |
 | Browser `localStorage` (inside the app) | Theme choice |
 
 No telemetry and no accounts. Nothing leaves the PC.
@@ -220,8 +220,8 @@ flowchart LR
   A["src/** (React)"] -- "vite build" --> B["dist/ (HTML, JS, CSS)"]
   B --> C["electron-builder"]
   D["electron/** + assets + systeminformation"] --> C
-  C --> E["release/win-unpacked/<br/>AI Task Manager.exe"]
-  C --> F["release/AI-Task-Manager-Setup-x.y.z.exe<br/>(NSIS installer, ~116 MB)"]
+  C --> E["release/win-unpacked/<br/>System Optimizer.exe"]
+  C --> F["release/System-Optimizer-Setup-x.y.z.exe<br/>(NSIS installer, ~116 MB)"]
 ```
 
 | Command | Does |
@@ -257,7 +257,7 @@ Version, author and copyright come from `package.json` (`version`, `author`, `bu
 | 7 | **Large process table re-renders** (~600 rows every 2.5 s) | Fine on modern PCs; heavier on low-end | Virtualize the list (render only visible rows) |
 | 8 | **Memory trim is a soft gain** | Pages may come back when apps touch them | Already disclosed in the UI; keep the wording honest |
 | 9 | **English only, Windows only** | Limits audience | Externalize strings; the Android port is a separate app with different capabilities |
-| 10 | **Dev screenshot helper ships in the package** | Inactive unless `AITM_SNAP` is set; tiny | Exclude it from production builds once the release process is stable |
+| 10 | **Dev screenshot helper ships in the package** | Inactive unless `SYSOPT_SNAP` is set; tiny | Exclude it from production builds once the release process is stable |
 
 ### Suggested next steps (in order)
 

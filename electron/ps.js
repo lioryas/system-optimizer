@@ -72,7 +72,7 @@ class PSWorker {
   pump() {
     if (this.busy || !this.queue.length || !this.proc || this.proc.exitCode !== null) return;
     const job = this.queue.shift();
-    const marker = `<<<AITM-${crypto.randomBytes(6).toString('hex')}>>>`;
+    const marker = `<<<SYSOPT-${crypto.randomBytes(6).toString('hex')}>>>`;
     const body = `try { $__r = & { ${withArgs(job.script, job.args)} }; @{ __data = $__r } | ConvertTo-Json -Depth 8 -Compress } catch { @{ __error = $_.Exception.Message } | ConvertTo-Json -Compress }`;
     this.busy = true;
     this.buf = '';

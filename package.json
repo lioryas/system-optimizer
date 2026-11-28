@@ -1,7 +1,7 @@
 {
-  "name": "ai-taskmanager",
-  "version": "1.1.0",
-  "description": "AI Task Manager: hardware map, live monitoring and safe one-click optimizations",
+  "name": "system-optimizer",
+  "version": "1.2.0",
+  "description": "System Optimizer: hardware map, live monitoring and safe one-click optimizations",
   "main": "electron/main.js",
   "scripts": {
     "dev": "concurrently -k -n vite,app \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV=1 electron .\"",
@@ -30,11 +30,11 @@
     "vite": "^8.4.0",
     "wait-on": "^9.5.1"
   },
-  "productName": "AI Task Manager",
+  "productName": "System Optimizer",
   "private": true,
   "build": {
-    "appId": "com.local.aitaskmanager",
-    "productName": "AI Task Manager",
+    "appId": "com.lioryas.systemoptimizer",
+    "productName": "System Optimizer",
     "directories": {
       "output": "release",
       "buildResources": "build"
@@ -62,9 +62,9 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "AI Task Manager",
-      "uninstallDisplayName": "AI Task Manager",
-      "artifactName": "AI-Task-Manager-Setup-${version}.${ext}"
+      "shortcutName": "System Optimizer",
+      "uninstallDisplayName": "System Optimizer",
+      "artifactName": "System-Optimizer-Setup-${version}.${ext}"
     },
     "copyright": "Copyright © 2026 Lior Yas"
   }

@@ -60,7 +60,7 @@ function Shell({ theme, setTheme }) {
       <aside className="sidebar">
         <div className="brand">
           <div className="brand-mark"><Icon name="performance" size={17} stroke={2.2} style={{ color: '#fff' }} /></div>
-          <div><div className="brand-name">AI Task Manager</div><div className="brand-sub">Monitor · Optimize</div></div>
+          <div><div className="brand-name">System Optimizer</div><div className="brand-sub">Monitor · Optimize</div></div>
         </div>
         {NAV.map((g, i) => (
           <React.Fragment key={i}>
