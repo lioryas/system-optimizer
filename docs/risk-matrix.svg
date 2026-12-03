@@ -58,11 +58,11 @@
   <text class="ax" x="762.5" y="644" text-anchor="middle">High</text>
   <text class="h2" x="517.5" y="674" text-anchor="middle">Likelihood →</text>
   <text class="h2" x="70" y="365" text-anchor="middle" transform="rotate(-90 70 365)">Impact →</text>
-  <g><title>R1: No automated tests (Open, v1.3)</title>
+  <g><title>R1: No automated tests (Mitigating, CI in place · tests v1.3)</title>
   <rect class="card" x="407" y="122" width="221" height="44" rx="8"/>
   <text class="t" x="419" y="140"><tspan font-weight="700">R1</tspan>  No automated tests</text>
-  <circle class="open" cx="423" cy="154" r="4"/>
-  <text class="s" x="433" y="158">Open · v1.3</text></g>
+  <circle class="mit" cx="423" cy="154" r="4"/>
+  <text class="s" x="433" y="158">Mitigating · CI in place · tests v1.3</text></g>
   <g><title>R4: Protected list goes stale (Mitigating, ongoing)</title>
   <rect class="card" x="407" y="173" width="221" height="44" rx="8"/>
   <text class="t" x="419" y="191"><tspan font-weight="700">R4</tspan>  Protected list goes stale</text>
@@ -102,10 +102,10 @@
   <text class="h2" x="943" y="140">Status</text>
   <circle class="open" cx="949" cy="166" r="5"/>
   <text class="b" x="963" y="170">Open</text>
-  <text class="t" x="1142" y="170" text-anchor="end">3</text>
+  <text class="t" x="1142" y="170" text-anchor="end">2</text>
   <circle class="mit" cx="949" cy="194" r="5"/>
   <text class="b" x="963" y="198">Mitigating</text>
-  <text class="t" x="1142" y="198" text-anchor="end">3</text>
+  <text class="t" x="1142" y="198" text-anchor="end">4</text>
   <circle class="acc" cx="949" cy="222" r="5"/>
   <text class="b" x="963" y="226">Accepted</text>
   <text class="t" x="1142" y="226" text-anchor="end">2</text>
@@ -115,7 +115,7 @@
   <rect class="card" x="925" y="308" width="235" height="188" rx="12"/>
   <text class="h2" x="943" y="338">Act next</text>
   <text class="id" x="943" y="368">v1.3</text>
-  <text class="b" x="995" y="368"><tspan font-weight="700">R1</tspan>  Unit tests + CI</text>
+  <text class="b" x="995" y="368"><tspan font-weight="700">R1</tspan>  Unit tests in CI</text>
   <text class="id" x="943" y="400">v1.3</text>
   <text class="b" x="995" y="400"><tspan font-weight="700">R2</tspan>  Code signing</text>
   <text class="id" x="943" y="432">v1.3</text>

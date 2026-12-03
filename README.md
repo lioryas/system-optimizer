@@ -1,5 +1,7 @@
 # System Optimizer
 
+[![Build](https://github.com/lioryas/system-optimizer/actions/workflows/build.yml/badge.svg)](https://github.com/lioryas/system-optimizer/actions/workflows/build.yml) [![Latest release](https://img.shields.io/github/v/release/lioryas/system-optimizer)](https://github.com/lioryas/system-optimizer/releases/latest)
+
 Local Windows task manager: full hardware map, live performance, processes,
 startup apps and services, plus an optimizer that can apply its suggestions
 (with confirmation and undo). Designed and developed by Lior Yas, built with

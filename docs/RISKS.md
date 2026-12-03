@@ -8,7 +8,7 @@ These are the risks to System Optimizer's users and releases, with how each one 
 
 | ID | Risk | Likelihood | Impact | Mitigation | Status | Target |
 |---|---|---|---|---|---|---|
-| R1 | **No automated tests.** A change to suggestion rules or validation could ship a regression, such as offering to stop a protected process. | Medium | High | Unit tests for `optimizer.js` (validation, protected list, suggestion rules), run in CI on every push | Open | v1.3 |
+| R1 | **No automated tests.** A change to suggestion rules or validation could ship a regression, such as offering to stop a protected process. | Medium | High | CI now builds every push and every release (1.2.1). Next: unit tests for `optimizer.js` (validation, protected list, suggestion rules) run in that CI. | Mitigating | v1.3 |
 | R2 | **Unsigned installer.** SmartScreen warns on download, UAC shows "Unknown publisher", and company security may block the app. Users may give up at install time. | High | Medium | Code signing (Azure Trusted Signing). Until then, explain the SmartScreen prompt in the README. | Open | v1.3 |
 | R3 | **The app's own footprint.** ~300–550 MB of RAM, and sampling continues while the app is in the tray. That is ironic for an optimizer, and noticeable on 8 GB PCs. | High | Medium | Slow the timers when the window is hidden. Longer term, consider Tauri ([0001](decisions/0001-electron-desktop-shell.md)). | Open | v1.3 |
 | R4 | **Protected list goes stale.** A new or renamed security or IT agent is not recognized and could be suggested for removal. | Medium | High | Unit tests over a known-agent list, a review each release, and an issue template for reporting missed agents ([0003](decisions/0003-protected-list.md)) | Mitigating | Ongoing |
@@ -19,5 +19,5 @@ These are the risks to System Optimizer's users and releases, with how each one 
 | R9 | **Windows only.** Mac users are excluded. | High | Low | The UI is portable. The macOS back end needs a Mac to build and test ([0001](decisions/0001-electron-desktop-shell.md)). | Accepted | v2.0 |
 
 ## Changes
-- **2026-12, v1.2.1:** R5 closed. R7 is now Mitigating, with likelihood lowered to Medium, after opt-in updates shipped.
+- **2026-12, v1.2.1:** R5 closed. R7 is now Mitigating, with likelihood lowered to Medium, after opt-in updates shipped. R1 is now Mitigating: CI builds every push and releases are built from tags.
 - **2026-12:** first version of the register.

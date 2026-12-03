@@ -1,0 +1,40 @@
+# Pushing a tag like v1.2.2 builds the Windows installer and publishes a GitHub
+# release with the three files the in-app updater needs:
+# the installer, its .blockmap and latest.yml.
+#
+#   1. Set "version" in package.json (e.g. 1.2.2), update build/release-notes.md, commit, push.
+#   2. git tag v1.2.2 && git push origin v1.2.2
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check the tag matches package.json
+        shell: bash
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if [ "v$v" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $v"
+            exit 1
+          fi
+
+      - run: npm ci
+
+      - name: Build and publish the installer
+        run: npx vite build && npx electron-builder --win nsis --x64 --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

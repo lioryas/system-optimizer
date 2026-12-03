@@ -236,13 +236,15 @@ Version, author and copyright come from `package.json` (`version`, `author`, `bu
 
 ### Releasing an update
 
-Installed copies with *Check for updates automatically* turned on find a new release by reading `latest.yml` from the latest GitHub release. To publish one:
+Releases are built by GitHub Actions ([`.github/workflows/release.yml`](../.github/workflows/release.yml)), not on a developer PC:
 
-1. Bump `version` in `package.json` (for example 1.2.1 → 1.2.2).
-2. Run `npm run dist`. It writes three files to `release/`: the installer `System-Optimizer-Setup-x.y.z.exe`, its `.blockmap`, and `latest.yml`.
-3. Create a GitHub release with the tag `vx.y.z`, attach **all three files**, and publish it (not as a draft or pre-release).
+1. Bump `version` in `package.json` (for example 1.2.1 → 1.2.2) and write `build/release-notes.md`. Commit and push.
+2. Tag the commit and push the tag: `git tag v1.2.2`, then `git push origin v1.2.2`.
+3. The workflow checks that the tag matches `package.json`, builds the installer on a clean Windows machine, and publishes the GitHub release. The release includes the installer, its `.blockmap`, `latest.yml` and the release notes.
 
-Without `latest.yml` on the release, installed apps can't see the update. Copies older than 1.2.1 have no updater, so they need one manual install.
+Installed copies with *Check for updates automatically* turned on find the new release through `latest.yml`. Copies older than 1.2.1 have no updater, so they need one manual install.
+
+A second workflow ([`.github/workflows/build.yml`](../.github/workflows/build.yml)) builds every push to `main` and every pull request, so a broken build is caught before a release.
 
 ---
 
