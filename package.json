@@ -1,6 +1,6 @@
 {
   "name": "system-optimizer",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "System Optimizer: hardware map, live monitoring and safe one-click optimizations",
   "main": "electron/main.js",
   "scripts": {

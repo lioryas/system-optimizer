@@ -1,6 +1,6 @@
 # System Optimizer: architecture and design review
 
-> Version 1.2.1 · Windows 10/11 x64 · Author: Lior Yas
+> Version 1.2.2 · Windows 10/11 x64 · Author: Lior Yas
 > Audience: developers who want to understand, change or review the app.
 
 ![Architecture overview](architecture.svg)
