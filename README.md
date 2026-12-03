@@ -35,12 +35,13 @@ Seven key decisions, each with what it traded off and the risks it creates or re
 
 Open risks, their status and the version each is planned for. The full register is in [docs/RISKS.md](docs/RISKS.md).
 
-![Risk matrix: 8 open risks by likelihood and impact, with status and target version](docs/risk-matrix.svg)
+![Risk matrix: 7 open risks by likelihood and impact, with status and target version](docs/risk-matrix.svg)
 
 ## Run
 
 - Double-click `launch.cmd`, or `npm start` (builds the UI, then opens the app).
 - Development with hot reload: `npm run dev`.
+- Unit tests: `npm test`. They also run in CI on every push and before every release.
 - Closing the window keeps it in the tray; quit from the tray icon.
 
 ## How changes are made

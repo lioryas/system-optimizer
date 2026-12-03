@@ -88,6 +88,7 @@ src/
   pages/*.jsx    One file per screen
   styles.css     Design tokens (light/dark), layout, components
 scripts/make-icon.js   Generates the app icon PNG
+test/                  Unit tests (node:test): protected list, refusals, validation, undo, suggestion rules
 docs/                  This document and the diagram
 ```
 
@@ -262,7 +263,7 @@ A second workflow ([`.github/workflows/build.yml`](../.github/workflows/build.ym
 
 | # | Finding | Impact | Recommendation |
 |---|---|---|---|
-| 1 | **No automated tests.** Verified by hand and with screenshot runs only | Regressions in suggestion rules or action validation could ship unnoticed | Add unit tests for `optimizer.js` validation and rules (pure functions given fake metrics) and for the parsing in `metrics.js` |
+| 1 | ~~No automated tests~~ | Regressions in suggestion rules or action validation could ship unnoticed | Done: 29 unit tests for `optimizer.js` run in CI and gate releases. Not yet covered: the parsing in `metrics.js` |
 | 2 | **The app's own footprint.** Electron uses ~300–550 MB of RAM in total | Ironic for an optimizer; noticeable on 8 GB PCs | Short term: lower sampling rates while minimized. Long term: consider Tauri or a native WinUI shell |
 | 3 | **Sampling continues while hidden.** Pushes stop, but counters are still queried | Small constant CPU cost in the tray | Slow the timers (e.g. 10 s) when the window is hidden and only the tray tooltip needs data |
 | 4 | **One PowerShell queue.** A slow query (e.g. after resume from sleep) delays the next sample | Occasional stale charts | Split into two workers (system vs processes), or move hot paths to native Node addons |
@@ -275,7 +276,7 @@ A second workflow ([`.github/workflows/build.yml`](../.github/workflows/build.ym
 
 ### Suggested next steps (in order)
 
-1. Unit tests for `optimizer.js` (validation, protected list, suggestion rules).
+1. ~~Unit tests for `optimizer.js`~~ (done). Next: tests for the parsing in `metrics.js`.
 2. Lower sampling rates while hidden (findings 2–3).
 3. Code signing (auto-update shipped in 1.2.1).
 4. Virtualized process table.

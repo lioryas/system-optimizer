@@ -2,12 +2,17 @@
 // executor (validated, logged, undoable) and the suggestion engine.
 const fs = require('fs');
 const path = require('path');
-const { runJson, runElevatedJson } = require('./ps');
 
 // Never offered for ending/trimming/deprioritizing, and refused if requested.
 const PROTECTED = /^(system|registry|smss|csrss|wininit|winlogon|services|lsass|lsaiso|svchost|fontdrvhost|dwm|memory compression|secure system|explorer|sihost|ctfmon|audiodg|msmpeng|nissrv|securityhealthservice|mssense|sense.*|sentinel.*|csfalcon.*|cyserver|cytray|zsa.*|zscaler.*|vpnagent|vpnui|pangp.*|forti.*|intunemanagementextension|a1agent|action1.*|ccmexec|wudfhost|spoolsv|conhost|ai task manager|system optimizer)$/i;
 // Startup entries that are drivers, security or corporate agents: not suggested.
 const STARTUP_KEEP = /(securityhealth|windows ?defender|realtek|rtk|rthdvcpl|igfx|intel|nvidia|amd|radeon|synaptics|elan|etd|bluetooth|sentinel|crowdstrike|zscaler|cisco|anyconnect|globalprotect|forti|intune|onedrive|teams|okta|vpn|warp|cloudflare|anydesk|globalprotect|netskope|dell|lenovo|hp |hpaudio|waves|maxxaudio|dolby)/i;
+// Security and IT-management software: the executor refuses to weaken it
+// (disable at startup, stop, or change its startup type), even on a direct request.
+const SECURITY_AGENT = /(securityhealth|windows ?defender|msmpeng|sentinel|crowdstrike|csfalcon|cyserver|cortex|zscaler|zsa|cisco|anyconnect|vpnagent|globalprotect|pangp|forti|intune|netskope|okta|cloudflare ?warp|warp ?svc|action1|a1agent|ccmexec)/i;
+// Windows security services, matched by exact service name.
+const SECURITY_SERVICES = /^(windefend|wdnissvc|wdfilter|wdboot|sense|securityhealthservice|wscsvc|mpssvc|bfe|sgrmbroker)$/i;
+const isSecurityService = (name) => SECURITY_SERVICES.test(name) || SECURITY_AGENT.test(name);
 
 const SERVICE_CANDIDATES = {
   DiagTrack: { why: 'Sends diagnostic and usage telemetry to Microsoft.', risk: 'low', note: 'Your company may manage this through policy.' },
@@ -122,8 +127,10 @@ const SVC = /^[\w.\-$@ ]{1,128}$/;
 const fmtMB = (b) => (b >= 1e9 ? (b / 1e9).toFixed(1) + ' GB' : Math.round(b / 1e6) + ' MB');
 
 class Optimizer {
-  constructor({ metrics, dataDir }) {
+  // `ps` runs PowerShell; tests pass a fake so nothing touches Windows.
+  constructor({ metrics, dataDir, ps }) {
     this.metrics = metrics;
+    this.ps = ps || require('./ps');
     this.historyFile = path.join(dataDir, 'history.json');
     this.settingsFile = path.join(dataDir, 'optimizer.json');
     this.history = readJson(this.historyFile, []);
@@ -140,9 +147,9 @@ class Optimizer {
   }
   invalidate(...keys) { for (const k of keys) delete this.cache[k]; }
 
-  services(force) { if (force) this.invalidate('services'); return this.cached('services', 10000, async () => toArr(await runJson(PS_SERVICES))); }
-  startup(force) { if (force) this.invalidate('startup'); return this.cached('startup', 10000, async () => toArr(await runJson(PS_STARTUP))); }
-  powerPlans(force) { if (force) this.invalidate('power'); return this.cached('power', 10000, async () => toArr(await runJson(PS_POWER))); }
+  services(force) { if (force) this.invalidate('services'); return this.cached('services', 10000, async () => toArr(await this.ps.runJson(PS_SERVICES))); }
+  startup(force) { if (force) this.invalidate('startup'); return this.cached('startup', 10000, async () => toArr(await this.ps.runJson(PS_STARTUP))); }
+  powerPlans(force) { if (force) this.invalidate('power'); return this.cached('power', 10000, async () => toArr(await this.ps.runJson(PS_POWER))); }
 
   // ---------- actions ----------
   // Returns { ok, message, entry }. Every successful action is logged with
@@ -154,7 +161,7 @@ class Optimizer {
       case 'trimMemory': {
         const pids = (params.pids || []).filter(isInt).filter((pid) => !this.isProtectedPid(pid)).slice(0, 200);
         if (!pids.length) throw new Error('No eligible processes to trim.');
-        const r = await runJson(PS_TRIM, { pids });
+        const r = await this.ps.runJson(PS_TRIM, { pids });
         result = `Freed ${fmtMB(r.freed || 0)} of working memory from ${r.ok} process${r.ok === 1 ? '' : 'es'}` + (r.fail ? ` (${r.fail} skipped)` : '') + '.';
         title ||= `Trim memory of ${pids.length} process${pids.length === 1 ? '' : 'es'}`;
         break;
@@ -163,8 +170,8 @@ class Optimizer {
         const { pid, name } = params;
         if (!isInt(pid) || typeof name !== 'string') throw new Error('Invalid process.');
         if (PROTECTED.test(name) || this.isProtectedPid(pid)) throw new Error(`${name} is a protected system or security process.`);
-        const before = await runJson(PS_GET_PROC, { pid });
-        await runJson(PS_END, { pid, name });
+        const before = await this.ps.runJson(PS_GET_PROC, { pid });
+        await this.ps.runJson(PS_END, { pid, name });
         if (before.path && !/\\windows\\/i.test(before.path)) undo = { type: 'launch', params: { path: before.path }, label: `Reopen ${name}` };
         result = `Ended ${name} (PID ${pid}).`;
         title ||= `End ${name}`;
@@ -175,7 +182,7 @@ class Optimizer {
         if (!items.length) throw new Error('No processes selected.');
         const bad = items.find((i) => PROTECTED.test(i.name) || this.isProtectedPid(i.pid));
         if (bad) throw new Error(`${bad.name} is a protected system or security process.`);
-        const r = await runJson(PS_END_MANY, { items });
+        const r = await this.ps.runJson(PS_END_MANY, { items });
         const ok = r.ok || 0;
         const relaunch = r.path && !/\\windows\\/i.test(r.path) ? r.path : null;
         if (relaunch) undo = { type: 'launch', params: { path: relaunch }, label: `Reopen ${items[0].name}` };
@@ -187,8 +194,8 @@ class Optimizer {
         const { pid, name, priority } = params;
         if (!isInt(pid) || typeof name !== 'string' || !PRIORITIES.includes(priority)) throw new Error('Invalid priority request.');
         if (PROTECTED.test(name)) throw new Error(`${name} is a protected process.`);
-        const before = await runJson(PS_GET_PROC, { pid });
-        await runJson(PS_SET_PRIORITY, { pid, name, priority });
+        const before = await this.ps.runJson(PS_GET_PROC, { pid });
+        await this.ps.runJson(PS_SET_PRIORITY, { pid, name, priority });
         if (PRIORITIES.includes(before.priority)) undo = { type: 'setPriority', params: { pid, name, priority: before.priority }, label: `Restore ${before.priority} priority` };
         result = `${name} now runs at ${priority} priority (was ${before.priority}).`;
         title ||= `Set ${name} priority to ${priority}`;
@@ -197,8 +204,9 @@ class Optimizer {
       case 'setStartup': {
         const { location, name, enabled } = params;
         if (!/^(HKCU-Run|HKLM-Run|HKLM-Run32|User-Folder|Common-Folder)$/.test(location) || typeof name !== 'string' || typeof enabled !== 'boolean') throw new Error('Invalid startup item.');
+        if (!enabled && SECURITY_AGENT.test(name)) throw new Error(`${name} is security or IT-management software and stays on at sign-in.`);
         admin = /^HKLM|Common/.test(location);
-        await (admin ? runElevatedJson : runJson)(PS_SET_STARTUP, { location, name, enabled });
+        await (admin ? this.ps.runElevatedJson : this.ps.runJson)(PS_SET_STARTUP, { location, name, enabled });
         this.invalidate('startup');
         undo = { type: 'setStartup', params: { location, name, enabled: !enabled }, label: enabled ? 'Disable again' : 'Re-enable at sign-in' };
         result = `${name} will ${enabled ? 'now' : 'no longer'} start when you sign in.`;
@@ -208,9 +216,11 @@ class Optimizer {
       case 'service': {
         const { name, startMode, state } = params;
         if (!SVC.test(name || '') || (startMode && !START_MODES.includes(startMode)) || (state && !['stop', 'start', 'restart'].includes(state))) throw new Error('Invalid service request.');
-        const before = await runJson(PS_SERVICE_GET, { name });
+        const weakens = state === 'stop' || state === 'restart' || (startMode && startMode !== 'Automatic' && startMode !== 'AutomaticDelayed');
+        if (weakens && isSecurityService(name)) throw new Error(`${name} is a security service and can't be stopped or changed here.`);
+        const before = await this.ps.runJson(PS_SERVICE_GET, { name });
         admin = true;
-        await runElevatedJson(PS_SERVICE_SET, { name, startMode, state });
+        await this.ps.runElevatedJson(PS_SERVICE_SET, { name, startMode, state });
         this.invalidate('services');
         const wasRunning = before.state === 'Running';
         undo = { type: 'service', params: { name, startMode: startMode ? before.startMode : undefined, state: state === 'stop' && wasRunning ? 'start' : state === 'start' && !wasRunning ? 'stop' : undefined }, label: 'Restore previous service state' };
@@ -223,7 +233,7 @@ class Optimizer {
         if (!GUID.test(guid || '')) throw new Error('Invalid power plan.');
         const plans = await this.powerPlans(true);
         const prev = plans.find((p) => p.active);
-        await runJson(PS_SET_POWER, { guid });
+        await this.ps.runJson(PS_SET_POWER, { guid });
         this.invalidate('power');
         const next = plans.find((p) => p.guid.toLowerCase() === guid.toLowerCase());
         if (prev) undo = { type: 'setPowerPlan', params: { guid: prev.guid }, label: `Switch back to ${prev.name}` };
@@ -233,7 +243,7 @@ class Optimizer {
       }
       case 'launch': {
         if (typeof params.path !== 'string' || !/\.exe$/i.test(params.path)) throw new Error('Invalid path.');
-        await runJson(PS_LAUNCH, { path: params.path });
+        await this.ps.runJson(PS_LAUNCH, { path: params.path });
         result = `Started ${path.basename(params.path)}.`;
         title ||= `Open ${path.basename(params.path)}`;
         break;
@@ -380,4 +390,4 @@ function toArr(v) { return v == null ? [] : Array.isArray(v) ? v : [v]; }
 function readJson(f, d) { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } }
 function writeJson(f, v) { try { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 2)); } catch {} }
 
-module.exports = { Optimizer, PRIORITIES, START_MODES };
+module.exports = { Optimizer, PRIORITIES, START_MODES, PROTECTED, STARTUP_KEEP, SECURITY_AGENT, SERVICE_CANDIDATES, isSecurityService };

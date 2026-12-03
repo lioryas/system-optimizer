@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" width="1200" height="710" font-family="Segoe UI Variable Text, Segoe UI, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">System Optimizer risk matrix</title>
-  <desc id="d">Eight open risks placed on a three by three grid of likelihood and impact, each with status and target version, plus status counts and the next actions.</desc>
+  <desc id="d">Seven open risks placed on a three by three grid of likelihood and impact, each with status and target version, plus status counts and the next actions.</desc>
   <style>
     .bg { fill: #ffffff; }
     .h1 { font-size: 22px; font-weight: 700; fill: #1d1d1f; }
@@ -40,7 +40,7 @@
   </style>
   <rect class="bg" x="0" y="0" width="1200" height="710"/>
   <text class="h1" x="40" y="46">System Optimizer: risk matrix</text>
-  <text class="s" x="40" y="68">8 open risks placed by likelihood and impact · status and target on each card · R5 closed in v1.2.1 · reviewed every release · details in RISKS.md</text>
+  <text class="s" x="40" y="68">7 open risks placed by likelihood and impact · status and target on each card · R1 and R5 closed · reviewed every release · details in RISKS.md</text>
   <rect class="sev2 gap" x="150" y="110" width="245" height="170" rx="10" stroke-width="4"/>
   <rect class="sev3 gap" x="395" y="110" width="245" height="170" rx="10" stroke-width="4"/>
   <rect class="sev4 gap" x="640" y="110" width="245" height="170" rx="10" stroke-width="4"/>
@@ -58,16 +58,11 @@
   <text class="ax" x="762.5" y="644" text-anchor="middle">High</text>
   <text class="h2" x="517.5" y="674" text-anchor="middle">Likelihood →</text>
   <text class="h2" x="70" y="365" text-anchor="middle" transform="rotate(-90 70 365)">Impact →</text>
-  <g><title>R1: No automated tests (Mitigating, CI in place · tests v1.3)</title>
-  <rect class="card" x="407" y="122" width="221" height="44" rx="8"/>
-  <text class="t" x="419" y="140"><tspan font-weight="700">R1</tspan>  No automated tests</text>
-  <circle class="mit" cx="423" cy="154" r="4"/>
-  <text class="s" x="433" y="158">Mitigating · CI in place · tests v1.3</text></g>
   <g><title>R4: Protected list goes stale (Mitigating, ongoing)</title>
-  <rect class="card" x="407" y="173" width="221" height="44" rx="8"/>
-  <text class="t" x="419" y="191"><tspan font-weight="700">R4</tspan>  Protected list goes stale</text>
-  <circle class="mit" cx="423" cy="205" r="4"/>
-  <text class="s" x="433" y="209">Mitigating · ongoing</text></g>
+  <rect class="card" x="407" y="122" width="221" height="44" rx="8"/>
+  <text class="t" x="419" y="140"><tspan font-weight="700">R4</tspan>  Protected list goes stale</text>
+  <circle class="mit" cx="423" cy="154" r="4"/>
+  <text class="s" x="433" y="158">Mitigating · ongoing</text></g>
   <g><title>R6: A change breaks a feature (Mitigating, undo + Manual)</title>
   <rect class="card" x="162" y="292" width="221" height="44" rx="8"/>
   <text class="t" x="174" y="310"><tspan font-weight="700">R6</tspan>  A change breaks a feature</text>
@@ -105,23 +100,23 @@
   <text class="t" x="1142" y="170" text-anchor="end">2</text>
   <circle class="mit" cx="949" cy="194" r="5"/>
   <text class="b" x="963" y="198">Mitigating</text>
-  <text class="t" x="1142" y="198" text-anchor="end">4</text>
+  <text class="t" x="1142" y="198" text-anchor="end">3</text>
   <circle class="acc" cx="949" cy="222" r="5"/>
   <text class="b" x="963" y="226">Accepted</text>
   <text class="t" x="1142" y="226" text-anchor="end">2</text>
   <circle cx="949" cy="250" r="4.2" fill="none" class="cloring" stroke-width="1.6"/>
-  <text class="b" x="963" y="254">Closed (R5)</text>
-  <text class="t" x="1142" y="254" text-anchor="end">1</text>
+  <text class="b" x="963" y="254">Closed (R1, R5)</text>
+  <text class="t" x="1142" y="254" text-anchor="end">2</text>
   <rect class="card" x="925" y="308" width="235" height="188" rx="12"/>
   <text class="h2" x="943" y="338">Act next</text>
   <text class="id" x="943" y="368">v1.3</text>
-  <text class="b" x="995" y="368"><tspan font-weight="700">R1</tspan>  Unit tests in CI</text>
+  <text class="b" x="995" y="368"><tspan font-weight="700">R2</tspan>  Code signing</text>
   <text class="id" x="943" y="400">v1.3</text>
-  <text class="b" x="995" y="400"><tspan font-weight="700">R2</tspan>  Code signing</text>
-  <text class="id" x="943" y="432">v1.3</text>
-  <text class="b" x="995" y="432"><tspan font-weight="700">R3</tspan>  Slow sampling in tray</text>
-  <text class="id" x="943" y="464">ongoing</text>
-  <text class="b" x="995" y="464"><tspan font-weight="700">R4</tspan>  Review protected list</text>
+  <text class="b" x="995" y="400"><tspan font-weight="700">R3</tspan>  Slow sampling in tray</text>
+  <text class="id" x="943" y="432">ongoing</text>
+  <text class="b" x="995" y="432"><tspan font-weight="700">R4</tspan>  Review protected list</text>
+  <text class="id" x="943" y="464">v1.3</text>
+  <text class="b" x="995" y="464"><tspan font-weight="700">R7</tspan>  Test a real update</text>
   <text class="s" x="925" y="520">Cell shade = severity</text>
   <rect class="sev0" x="925" y="530" width="24" height="16" rx="4" stroke="rgba(128,128,128,.35)"/>
   <rect class="sev1" x="953" y="530" width="24" height="16" rx="4" stroke="rgba(128,128,128,.35)"/>

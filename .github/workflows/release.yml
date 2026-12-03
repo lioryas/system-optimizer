@@ -34,6 +34,10 @@ jobs:
 
       - run: npm ci
 
+      # A release never ships if a safety rule is broken.
+      - name: Unit tests
+        run: npm test
+
       - name: Build the installer
         run: npx vite build && npx electron-builder --win nsis --x64 --publish never
 

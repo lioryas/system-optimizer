@@ -1,4 +1,4 @@
-# Checks that every push to main and every pull request still builds.
+# Every push to main and every pull request: run the unit tests, then build.
 name: Build
 
 on:
@@ -19,6 +19,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Unit tests (safety rules, validation, undo, suggestions)
+        run: npm test
       - name: Build the UI
         run: npm run build
       - name: Check the main-process code loads

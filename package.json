@@ -8,6 +8,7 @@
     "build": "vite build",
     "start": "vite build && electron .",
     "app": "electron .",
+    "test": "node --test \"test/**/*.test.js\"",
     "dist": "vite build && electron-builder --win nsis --x64 --publish never"
   },
   "keywords": [],
