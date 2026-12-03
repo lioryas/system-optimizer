@@ -17,9 +17,23 @@ startup apps and services, plus an optimizer that can apply its suggestions
 
 <sub>Light and dark themes shown. The computer name and one security agent are blurred in the Overview screenshot.</sub>
 
-**How it works:** see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), the architecture and design review.
+## How it works
+
+The architecture and design review is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ![Architecture overview](docs/architecture.svg)
+
+## Design decisions
+
+Six key decisions, each with what it traded off and the risks it creates or reduces. Each one is written up in [docs/decisions](docs/decisions/README.md).
+
+![Decision map: 6 decisions, what each traded off, and the risks it creates or reduces](docs/decisions/decision-map.svg)
+
+## Risks
+
+Open risks, their status and the version each is planned for. The full register is in [docs/RISKS.md](docs/RISKS.md).
+
+![Risk matrix: 9 risks by likelihood and impact, with status and target version](docs/risk-matrix.svg)
 
 ## Run
 

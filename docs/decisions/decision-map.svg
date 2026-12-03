@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="Segoe UI Variable Text, Segoe UI, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">System Optimizer decision map</title>
+  <desc id="d">Six design decisions, each with the option chosen, the alternatives, the gain and the cost, and the risks it creates or reduces.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .h1 { font-size: 22px; font-weight: 700; fill: #1d1d1f; }
+    .h2 { font-size: 15px; font-weight: 600; fill: #1d1d1f; }
+    .t  { font-size: 12.5px; font-weight: 600; fill: #1d1d1f; }
+    .s  { font-size: 11.5px; fill: #6e6e73; }
+    .b  { font-size: 12px; fill: #3a3a3c; }
+    .ax { font-size: 12px; font-weight: 600; fill: #6e6e73; }
+    .id { font-size: 11px; font-weight: 600; fill: #6e6e73; letter-spacing: .5px; }
+    .card { fill: #ffffff; stroke: rgba(0,0,0,0.12); }
+    .rule { stroke: rgba(0,0,0,0.08); }
+    .open { fill: #d93d36; } .mit { fill: #2a78d6; } .acc { fill: #8e8e93; }
+    .cre { fill: #fff1e6; stroke: #eb6834; } .red { fill: #eaf7f1; stroke: #1baf7a; } .rel { fill: #f4f4f6; stroke: #8e8e93; }
+    .ct { font-size: 11.5px; font-weight: 600; fill: #1d1d1f; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1c1c1e; }
+      .h1, .h2, .t, .ct { fill: #f5f5f7; }
+      .s, .ax, .id { fill: #a1a1a6; }
+      .b { fill: #d1d1d6; }
+      .card { fill: #2a2a2d; stroke: rgba(255,255,255,0.14); }
+      .rule { stroke: rgba(255,255,255,0.10); }
+      .open { fill: #ec5b55; } .mit { fill: #3987e5; } .acc { fill: #8e8e93; }
+      .cre { fill: #33231a; stroke: #d95926; } .red { fill: #13291f; stroke: #199e70; } .rel { fill: #262628; stroke: #8e8e93; }
+    }
+  </style>
+  <rect class="bg" x="0" y="0" width="1200" height="660"/>
+  <text class="h1" x="40" y="46">System Optimizer: decision map</text>
+  <text class="s" x="40" y="68">6 design decisions · what was chosen, over what, and the trade-off · links to the risks each one creates or reduces (RISKS.md)</text>
+  <rect class="card" x="40" y="96" width="360" height="228" rx="12"/>
+  <text class="id" x="60" y="124">DECISION 0001</text>
+  <text class="h2" x="60" y="148">Electron, not a native UI</text>
+  <text class="ax" x="60" y="180">Over</text>
+  <text class="b" x="104" y="180">Tauri, WinUI 3 / WPF</text>
+  <text class="ax" x="60" y="206">Gain</text>
+  <text class="b" x="104" y="206">Fastest to ship; UI reusable on Mac</text>
+  <text class="ax" x="60" y="232">Cost</text>
+  <text class="b" x="104" y="232">300–550 MB RAM; 116 MB installer</text>
+  <line class="rule" x1="60" x2="380" y1="256" y2="256"/>
+  <rect class="cre" x="60" y="274" width="153" height="28" rx="14" stroke-width="1.2"/>
+  <text class="ct" x="71" y="292">Creates R3 · Footprint</text>
+  <rect class="rel" x="221" y="274" width="171" height="28" rx="14" stroke-width="1.2"/>
+  <text class="ct" x="232" y="292">Related R9 · Windows only</text>
+  <rect class="card" x="420" y="96" width="360" height="228" rx="12"/>
+  <text class="id" x="440" y="124">DECISION 0002</text>
+  <text class="h2" x="440" y="148">Local only, no telemetry</text>
+  <text class="ax" x="440" y="180">Over</text>
+  <text class="b" x="484" y="180">Usage telemetry, cloud sync</text>
+  <text class="ax" x="440" y="206">Gain</text>
+  <text class="b" x="484" y="206">Easy to trust on managed PCs</text>
+  <text class="ax" x="440" y="232">Cost</text>
+  <text class="b" x="484" y="232">No usage data; updates must be opt-in</text>
+  <line class="rule" x1="440" x2="760" y1="256" y2="256"/>
+  <rect class="cre" x="440" y="274" width="201" height="28" rx="14" stroke-width="1.2"/>
+  <text class="ct" x="451" y="292">Creates R7 · No update channel</text>
+  <rect class="card" x="800" y="96" width="360" height="228" rx="12"/>
+  <text class="id" x="820" y="124">DECISION 0003</text>
+  <text class="h2" x="820" y="148">Never touch security agents</text>
+  <text class="ax" x="820" y="180">Over</text>
+  <text class="b" x="864" y="180">Warn only; turn off on managed PCs</text>
+  <text class="ax" x="820" y="206">Gain</text>
+  <text class="b" x="864" y="206">Safe by default on work laptops</text>
+  <text class="ax" x="820" y="232">Cost</text>
+  <text class="b" x="864" y="232">The list must be maintained</text>
+  <line class="rule" x1="820" x2="1140" y1="256" y2="256"/>
+  <rect class="cre" x="820" y="274" width="159" height="28" rx="14" stroke-width="1.2"/>
+  <text class="ct" x="831" y="292">Creates R4 · Stale list</text>
+  <rect class="cre" x="987" y="274" width="165" height="28" rx="14" stroke-width="1.2"/>
+  <text class="ct" x="998" y="292">Creates R5 · Own process</text>
+  <rect class="card" x="40" y="344" width="360" height="228" rx="12"/>
+  <text class="id" x="60" y="372">DECISION 0004</text>
+  <text class="h2" x="60" y="396">Services to Manual, not Disabled</text>
+  <text class="ax" x="60" y="428">Over</text>
+  <text class="b" x="104" y="428">Disabled</text>
+  <text class="ax" x="60" y="454">Gain</text>
+  <text class="b" x="104" y="454">Almost no chance of breaking a feature</text>
+  <text class="ax" x="60" y="480">Cost</text>
+  <text class="b" x="104" y="480">Slightly smaller memory gain</text>
+  <line class="rule" x1="60" x2="380" y1="504" y2="504"/>
+  <rect class="red" x="60" y="522" width="183" height="28" rx="14" stroke-width="1.2"/>
+  <text class="ct" x="71" y="540">Reduces R6 · Feature breaks</text>
+  <rect class="card" x="420" y="344" width="360" height="228" rx="12"/>
+  <text class="id" x="440" y="372">DECISION 0005</text>
+  <text class="h2" x="440" y="396">One action pipeline with undo</text>
+  <text class="ax" x="440" y="428">Over</text>
+  <text class="b" x="484" y="428">Confirm and undo per screen</text>
+  <text class="ax" x="440" y="454">Gain</text>
+  <text class="b" x="484" y="454">Every change logged and undoable</text>
+  <text class="ax" x="440" y="480">Cost</text>
+  <text class="b" x="484" y="480">Some actions only partly reversible</text>
+  <line class="rule" x1="440" x2="760" y1="504" y2="504"/>
+  <rect class="red" x="440" y="522" width="183" height="28" rx="14" stroke-width="1.2"/>
+  <text class="ct" x="451" y="540">Reduces R6 · Feature breaks</text>
+  <rect class="rel" x="631" y="522" width="129" height="28" rx="14" stroke-width="1.2"/>
+  <text class="ct" x="642" y="540">Related R1 · Tests</text>
+  <rect class="card" x="800" y="344" width="360" height="228" rx="12"/>
+  <text class="id" x="820" y="372">DECISION 0006</text>
+  <text class="h2" x="820" y="396">Admin per action only</text>
+  <text class="ax" x="820" y="428">Over</text>
+  <text class="b" x="864" y="428">Always admin; admin service</text>
+  <text class="ax" x="820" y="454">Gain</text>
+  <text class="b" x="864" y="454">Least privilege, no admin service</text>
+  <text class="ax" x="820" y="480">Cost</text>
+  <text class="b" x="864" y="480">UAC per action; "Unknown publisher"</text>
+  <line class="rule" x1="820" x2="1140" y1="504" y2="504"/>
+  <rect class="rel" x="820" y="522" width="206" height="28" rx="14" stroke-width="1.2"/>
+  <text class="ct" x="831" y="540">Related R2 · Unsigned installer</text>
+  <rect class="cre" x="40" y="606" width="26" height="18" rx="9" stroke-width="1.2"/>
+  <text class="s" x="74" y="620">Creates a risk</text>
+  <rect class="red" x="189" y="606" width="26" height="18" rx="9" stroke-width="1.2"/>
+  <text class="s" x="223" y="620">Reduces a risk</text>
+  <rect class="rel" x="338" y="606" width="26" height="18" rx="9" stroke-width="1.2"/>
+  <text class="s" x="372" y="620">Related risk</text>
+  <text class="s" x="1160" y="620" text-anchor="end">Risk IDs refer to docs/RISKS.md</text>
+</svg>
