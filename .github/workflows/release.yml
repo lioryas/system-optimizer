@@ -34,7 +34,21 @@ jobs:
 
       - run: npm ci
 
-      - name: Build and publish the installer
-        run: npx vite build && npx electron-builder --win nsis --x64 --publish always
+      - name: Build the installer
+        run: npx vite build && npx electron-builder --win nsis --x64 --publish never
+
+      # One release, created in one step. (electron-builder's own publishing
+      # uploads files in parallel and can create duplicate releases.)
+      - name: Publish the GitHub release
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          v=$(node -p "require('./package.json').version")
+          gh release create "$GITHUB_REF_NAME" \
+            "release/System-Optimizer-Setup-$v.exe" \
+            "release/System-Optimizer-Setup-$v.exe.blockmap" \
+            release/latest.yml \
+            --title "System Optimizer $v" \
+            --notes-file build/release-notes.md \
+            --verify-tag
