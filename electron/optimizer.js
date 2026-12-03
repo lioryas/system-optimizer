@@ -5,7 +5,7 @@ const path = require('path');
 const { runJson, runElevatedJson } = require('./ps');
 
 // Never offered for ending/trimming/deprioritizing, and refused if requested.
-const PROTECTED = /^(system|registry|smss|csrss|wininit|winlogon|services|lsass|lsaiso|svchost|fontdrvhost|dwm|memory compression|secure system|explorer|sihost|ctfmon|audiodg|msmpeng|nissrv|securityhealthservice|mssense|sense.*|sentinel.*|csfalcon.*|cyserver|cytray|zsa.*|zscaler.*|vpnagent|vpnui|pangp.*|forti.*|intunemanagementextension|a1agent|action1.*|ccmexec|wudfhost|spoolsv|conhost|ai task manager)$/i;
+const PROTECTED = /^(system|registry|smss|csrss|wininit|winlogon|services|lsass|lsaiso|svchost|fontdrvhost|dwm|memory compression|secure system|explorer|sihost|ctfmon|audiodg|msmpeng|nissrv|securityhealthservice|mssense|sense.*|sentinel.*|csfalcon.*|cyserver|cytray|zsa.*|zscaler.*|vpnagent|vpnui|pangp.*|forti.*|intunemanagementextension|a1agent|action1.*|ccmexec|wudfhost|spoolsv|conhost|ai task manager|system optimizer)$/i;
 // Startup entries that are drivers, security or corporate agents: not suggested.
 const STARTUP_KEEP = /(securityhealth|windows ?defender|realtek|rtk|rthdvcpl|igfx|intel|nvidia|amd|radeon|synaptics|elan|etd|bluetooth|sentinel|crowdstrike|zscaler|cisco|anyconnect|globalprotect|forti|intune|onedrive|teams|okta|vpn|warp|cloudflare|anydesk|globalprotect|netskope|dell|lenovo|hp |hpaudio|waves|maxxaudio|dolby)/i;
 

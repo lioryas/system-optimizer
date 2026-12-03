@@ -6,13 +6,14 @@ const { Metrics } = require('./metrics');
 const { collectSpecs } = require('./specs');
 const { Optimizer } = require('./optimizer');
 const { getIcons } = require('./icons');
+const { Updater } = require('./updater');
 
 const DEV = !!process.env.VITE_DEV;
 // Screenshot mode uses its own profile so it can run beside a normal instance.
 if (process.env.SYSOPT_SNAP) app.setPath('userData', path.join(process.env.SYSOPT_SNAP, 'profile'));
 if (!app.requestSingleInstanceLock()) { app.quit(); }
 
-let win, tray, worker, metrics, optimizer, specsCache = null;
+let win, tray, worker, metrics, optimizer, updater, specsCache = null;
 
 function createWindow() {
   win = new BrowserWindow({
@@ -72,6 +73,7 @@ app.whenReady().then(async () => {
   metrics = new Metrics(worker);
   metrics.start();
   optimizer = new Optimizer({ metrics, dataDir: app.getPath('userData') });
+  updater = new Updater({ app, send: (info) => { if (win && !win.isDestroyed()) win.webContents.send('update', info); } });
 
   handle('snapshot', () => metrics.snapshot());
   handle('processes', () => metrics.processes);
@@ -105,6 +107,11 @@ app.whenReady().then(async () => {
     if (typeof url === 'string' && /^https:\/\/(www\.)?(linkedin\.com|github\.com)\//i.test(url)) return shell.openExternal(url);
     throw new Error('Link not allowed');
   });
+  handle('updateInfo', () => updater.info());
+  handle('updateSetAuto', (on) => updater.setAuto(on));
+  handle('updateCheck', () => updater.check());
+  handle('updateDownload', () => updater.download());
+  handle('updateInstall', () => updater.install());
   handle('openDataFolder', () => shell.openPath(app.getPath('userData')));
   handle('searchOnline', (q) => { if (typeof q === 'string' && q.length < 200) shell.openExternal('https://www.bing.com/search?q=' + encodeURIComponent(q + ' process')); });
   handle('restartAsAdmin', async () => {
@@ -118,6 +125,7 @@ app.whenReady().then(async () => {
   nativeTheme.on('updated', syncTitleBar);
   createWindow();
   createTray();
+  updater.start();
 
   // Push live metrics to the renderer instead of polling.
   metrics.onUpdate((kind) => {

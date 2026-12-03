@@ -61,7 +61,7 @@ export default function About() {
 
         <div className="card">
           <div className="card-title">Built with</div>
-          <div className="hint">Electron, React and systeminformation, plus Windows performance counters and PowerShell. All data stays on this PC; the app sends nothing anywhere.</div>
+          <div className="hint">Electron, React and systeminformation, plus Windows performance counters and PowerShell. All data stays on this PC. The only network request is the optional update check against GitHub, which is off unless you turn it on in Settings.</div>
           <div className="hint" style={{ marginTop: 8 }}>Developed with Claude Code as an AI pair programmer.</div>
         </div>
 

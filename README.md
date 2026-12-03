@@ -5,7 +5,7 @@ startup apps and services, plus an optimizer that can apply its suggestions
 (with confirmation and undo). Designed and developed by Lior Yas, built with
 [Claude Code](https://claude.com/claude-code) as an AI pair programmer.
 
-**[⬇ Download the latest Windows installer](https://github.com/lioryas/system-optimizer/releases/latest)** (Windows 10/11, x64)
+**[⬇ Download the latest Windows installer](https://github.com/lioryas/system-optimizer/releases/latest)** (Windows 10/11, x64). From version 1.2.1 the app can update itself. Turn it on in *Settings › Updates*.
 
 ## Screenshots
 
@@ -25,15 +25,15 @@ The architecture and design review is in [docs/ARCHITECTURE.md](docs/ARCHITECTUR
 
 ## Design decisions
 
-Six key decisions, each with what it traded off and the risks it creates or reduces. Each one is written up in [docs/decisions](docs/decisions/README.md).
+Seven key decisions, each with what it traded off and the risks it creates or reduces. Each one is written up in [docs/decisions](docs/decisions/README.md).
 
-![Decision map: 6 decisions, what each traded off, and the risks it creates or reduces](docs/decisions/decision-map.svg)
+![Decision map: 7 decisions, what each traded off, and the risks it creates or reduces](docs/decisions/decision-map.svg)
 
 ## Risks
 
 Open risks, their status and the version each is planned for. The full register is in [docs/RISKS.md](docs/RISKS.md).
 
-![Risk matrix: 9 risks by likelihood and impact, with status and target version](docs/risk-matrix.svg)
+![Risk matrix: 8 open risks by likelihood and impact, with status and target version](docs/risk-matrix.svg)
 
 ## Run
 

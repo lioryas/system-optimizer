@@ -1,6 +1,6 @@
 # 0002. Everything stays on the PC: no telemetry, no accounts
 
-**Status:** Accepted · **Date:** 2026-11
+**Status:** Accepted, amended by [0007](0007-opt-in-auto-update.md) · **Date:** 2026-11
 
 ## Context
 The app sees sensitive data: every running process, window titles, installed startup apps, services and hardware identifiers. Many users will run it on work laptops managed by IT.

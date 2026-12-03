@@ -38,6 +38,19 @@ export function StoreProvider({ children }) {
     setTimeout(() => setToasts((x) => x.filter((y) => y.id !== id)), t.undoId ? 9000 : 5000);
   }, []);
 
+  // Tell the user once when an update is found or ready, wherever they are in the app.
+  const seenUpdate = useRef('');
+  useEffect(() => api.onUpdate((u) => {
+    const key = `${u.status}:${u.available?.version}`;
+    if (seenUpdate.current === key) return;
+    if (u.status === 'available' || u.status === 'ready') {
+      seenUpdate.current = key;
+      toast(u.status === 'available'
+        ? { title: `Version ${u.available.version} is available`, msg: 'Download it from Settings › Updates.' }
+        : { tone: 'good', title: 'Update ready', msg: 'Restart from Settings › Updates, or it installs when you quit.' });
+    }
+  }), [toast]);
+
   const undo = useCallback(async (id) => {
     try {
       const r = await api.undo(id);

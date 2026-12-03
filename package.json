@@ -1,6 +1,6 @@
 {
   "name": "system-optimizer",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "System Optimizer: hardware map, live monitoring and safe one-click optimizations",
   "main": "electron/main.js",
   "scripts": {
@@ -8,7 +8,7 @@
     "build": "vite build",
     "start": "vite build && electron .",
     "app": "electron .",
-    "dist": "vite build && electron-builder --win nsis --x64"
+    "dist": "vite build && electron-builder --win nsis --x64 --publish never"
   },
   "keywords": [],
   "author": {
@@ -22,6 +22,7 @@
     "url": "https://github.com/lioryas/system-optimizer.git"
   },
   "dependencies": {
+    "electron-updater": "^6.8.11",
     "systeminformation": "^5.33.26"
   },
   "devDependencies": {
@@ -71,6 +72,14 @@
       "uninstallDisplayName": "System Optimizer",
       "artifactName": "System-Optimizer-Setup-${version}.${ext}"
     },
-    "copyright": "Copyright © 2026 Lior Yas"
+    "copyright": "Copyright © 2026 Lior Yas",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "lioryas",
+        "repo": "system-optimizer",
+        "releaseType": "release"
+      }
+    ]
   }
 }

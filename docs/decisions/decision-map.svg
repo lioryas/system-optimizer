@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="Segoe UI Variable Text, Segoe UI, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 908" width="1200" height="908" font-family="Segoe UI Variable Text, Segoe UI, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">System Optimizer decision map</title>
-  <desc id="d">Six design decisions, each with the option chosen, the alternatives, the gain and the cost, and the risks it creates or reduces.</desc>
+  <desc id="d">Seven design decisions, each with the option chosen, the alternatives, the gain and the cost, and the risks it creates or reduces.</desc>
   <style>
     .bg { fill: #ffffff; }
     .h1 { font-size: 22px; font-weight: 700; fill: #1d1d1f; }
@@ -12,7 +12,7 @@
     .id { font-size: 11px; font-weight: 600; fill: #6e6e73; letter-spacing: .5px; }
     .card { fill: #ffffff; stroke: rgba(0,0,0,0.12); }
     .rule { stroke: rgba(0,0,0,0.08); }
-    .open { fill: #d93d36; } .mit { fill: #2a78d6; } .acc { fill: #8e8e93; }
+    .open { fill: #d93d36; } .mit { fill: #2a78d6; } .acc { fill: #8e8e93; } .cloring { stroke: #1baf7a; }
     .cre { fill: #fff1e6; stroke: #eb6834; } .red { fill: #eaf7f1; stroke: #1baf7a; } .rel { fill: #f4f4f6; stroke: #8e8e93; }
     .ct { font-size: 11.5px; font-weight: 600; fill: #1d1d1f; }
     @media (prefers-color-scheme: dark) {
@@ -22,13 +22,13 @@
       .b { fill: #d1d1d6; }
       .card { fill: #2a2a2d; stroke: rgba(255,255,255,0.14); }
       .rule { stroke: rgba(255,255,255,0.10); }
-      .open { fill: #ec5b55; } .mit { fill: #3987e5; } .acc { fill: #8e8e93; }
+      .open { fill: #ec5b55; } .mit { fill: #3987e5; } .acc { fill: #8e8e93; } .cloring { stroke: #199e70; }
       .cre { fill: #33231a; stroke: #d95926; } .red { fill: #13291f; stroke: #199e70; } .rel { fill: #262628; stroke: #8e8e93; }
     }
   </style>
-  <rect class="bg" x="0" y="0" width="1200" height="660"/>
+  <rect class="bg" x="0" y="0" width="1200" height="908"/>
   <text class="h1" x="40" y="46">System Optimizer: decision map</text>
-  <text class="s" x="40" y="68">6 design decisions · what was chosen, over what, and the trade-off · links to the risks each one creates or reduces (RISKS.md)</text>
+  <text class="s" x="40" y="68">7 design decisions · what was chosen, over what, and the trade-off · links to the risks each one creates or reduces (RISKS.md)</text>
   <rect class="card" x="40" y="96" width="360" height="228" rx="12"/>
   <text class="id" x="60" y="124">DECISION 0001</text>
   <text class="h2" x="60" y="148">Electron, not a native UI</text>
@@ -107,11 +107,25 @@
   <line class="rule" x1="820" x2="1140" y1="504" y2="504"/>
   <rect class="rel" x="820" y="522" width="206" height="28" rx="14" stroke-width="1.2"/>
   <text class="ct" x="831" y="540">Related R2 · Unsigned installer</text>
-  <rect class="cre" x="40" y="606" width="26" height="18" rx="9" stroke-width="1.2"/>
-  <text class="s" x="74" y="620">Creates a risk</text>
-  <rect class="red" x="189" y="606" width="26" height="18" rx="9" stroke-width="1.2"/>
-  <text class="s" x="223" y="620">Reduces a risk</text>
-  <rect class="rel" x="338" y="606" width="26" height="18" rx="9" stroke-width="1.2"/>
-  <text class="s" x="372" y="620">Related risk</text>
-  <text class="s" x="1160" y="620" text-anchor="end">Risk IDs refer to docs/RISKS.md</text>
+  <rect class="card" x="40" y="592" width="360" height="228" rx="12"/>
+  <text class="id" x="60" y="620">DECISION 0007</text>
+  <text class="h2" x="60" y="644">Opt-in updates from GitHub</text>
+  <text class="ax" x="60" y="676">Over</text>
+  <text class="b" x="104" y="676">Manual only; on by default; a store</text>
+  <text class="ax" x="60" y="702">Gain</text>
+  <text class="b" x="104" y="702">Fixes reach users who opt in</text>
+  <text class="ax" x="60" y="728">Cost</text>
+  <text class="b" x="104" y="728">Off by default; unsigned until R2</text>
+  <line class="rule" x1="60" x2="380" y1="752" y2="752"/>
+  <rect class="red" x="60" y="770" width="183" height="28" rx="14" stroke-width="1.2"/>
+  <text class="ct" x="71" y="788">Reduces R7 · Update channel</text>
+  <rect class="rel" x="251" y="770" width="141" height="28" rx="14" stroke-width="1.2"/>
+  <text class="ct" x="262" y="788">Related R2 · Signing</text>
+  <rect class="cre" x="40" y="854" width="26" height="18" rx="9" stroke-width="1.2"/>
+  <text class="s" x="74" y="868">Creates a risk</text>
+  <rect class="red" x="189" y="854" width="26" height="18" rx="9" stroke-width="1.2"/>
+  <text class="s" x="223" y="868">Reduces a risk</text>
+  <rect class="rel" x="338" y="854" width="26" height="18" rx="9" stroke-width="1.2"/>
+  <text class="s" x="372" y="868">Related risk</text>
+  <text class="s" x="1160" y="868" text-anchor="end">Risk IDs refer to docs/RISKS.md</text>
 </svg>

@@ -1,6 +1,6 @@
 # System Optimizer: architecture and design review
 
-> Version 1.2.0 · Windows 10/11 x64 · Author: Lior Yas
+> Version 1.2.1 · Windows 10/11 x64 · Author: Lior Yas
 > Audience: developers who want to understand, change or review the app.
 
 ![Architecture overview](architecture.svg)
@@ -16,7 +16,7 @@ System Optimizer is a local Windows desktop app that:
 3. **Lists startup apps and services**, with controls to change them.
 4. **Suggests optimizations and applies them**: each one is explained, confirmed by the user, logged, and undoable.
 
-Everything runs on the PC. The app makes no network calls. The only links it opens are LinkedIn and GitHub, from the About page, in the user's browser.
+Everything runs on the PC. The only network request the app makes is the optional update check against GitHub Releases, which is off unless the user turns it on ([decision 0007](decisions/0007-opt-in-auto-update.md)). The only links it opens are LinkedIn and GitHub, from the About page, in the user's browser.
 
 ---
 
@@ -77,6 +77,7 @@ electron/
   specs.js       Hardware/OS inventory (systeminformation + Windows-specific CIM queries)
   optimizer.js   Inventories (services, startup, power plans), action executor, undo log, suggestion rules
   icons.js       Real app icons from .exe / Store app manifests / .lnk targets
+  updater.js     Opt-in updates from GitHub Releases (check, download, install on restart)
   snap.js        Dev-only screenshot mode (SYSOPT_SNAP=folder), inactive otherwise
 src/
   App.jsx        Shell: sidebar, theme (system/light/dark), page routing
@@ -207,9 +208,10 @@ Rules run against live data every 20 seconds:
 |---|---|
 | `%APPDATA%\System Optimizer\history.json` | Last 500 applied changes, with their undo actions |
 | `%APPDATA%\System Optimizer\optimizer.json` | Dismissed suggestions |
+| `%APPDATA%\System Optimizer\settings.json` | Update preference and when updates were last checked |
 | Browser `localStorage` (inside the app) | Theme choice |
 
-No telemetry and no accounts. Nothing leaves the PC.
+No telemetry and no accounts. The only outgoing request is the opt-in update check, which reads the latest release information from GitHub.
 
 ---
 
@@ -232,6 +234,16 @@ flowchart LR
 
 Version, author and copyright come from `package.json` (`version`, `author`, `build.copyright`). They appear in the file's *Properties › Details*, in *Settings › Apps*, and on the About page.
 
+### Releasing an update
+
+Installed copies with *Check for updates automatically* turned on find a new release by reading `latest.yml` from the latest GitHub release. To publish one:
+
+1. Bump `version` in `package.json` (for example 1.2.1 → 1.2.2).
+2. Run `npm run dist`. It writes three files to `release/`: the installer `System-Optimizer-Setup-x.y.z.exe`, its `.blockmap`, and `latest.yml`.
+3. Create a GitHub release with the tag `vx.y.z`, attach **all three files**, and publish it (not as a draft or pre-release).
+
+Without `latest.yml` on the release, installed apps can't see the update. Copies older than 1.2.1 have no updater, so they need one manual install.
+
 ---
 
 ## 9. Design review
@@ -253,7 +265,7 @@ Version, author and copyright come from `package.json` (`version`, `author`, `bu
 | 3 | **Sampling continues while hidden.** Pushes stop, but counters are still queried | Small constant CPU cost in the tray | Slow the timers (e.g. 10 s) when the window is hidden and only the tray tooltip needs data |
 | 4 | **One PowerShell queue.** A slow query (e.g. after resume from sleep) delays the next sample | Occasional stale charts | Split into two workers (system vs processes), or move hot paths to native Node addons |
 | 5 | **Unsigned binaries** | SmartScreen warning, "Unknown publisher" in UAC, may be blocked by company security | Code-sign (Azure Trusted Signing or an OV certificate), or distribute through IT |
-| 6 | **No auto-update** | Users keep old versions | electron-builder supports auto-update from GitHub Releases |
+| 6 | ~~No auto-update~~ | Users keep old versions | Done in 1.2.1: opt-in updates from GitHub Releases (`electron/updater.js`) |
 | 7 | **Large process table re-renders** (~600 rows every 2.5 s) | Fine on modern PCs; heavier on low-end | Virtualize the list (render only visible rows) |
 | 8 | **Memory trim is a soft gain** | Pages may come back when apps touch them | Already disclosed in the UI; keep the wording honest |
 | 9 | **English only, Windows only** | Limits audience | Externalize strings; the Android port is a separate app with different capabilities |
@@ -263,5 +275,5 @@ Version, author and copyright come from `package.json` (`version`, `author`, `bu
 
 1. Unit tests for `optimizer.js` (validation, protected list, suggestion rules).
 2. Lower sampling rates while hidden (findings 2–3).
-3. Code signing, then GitHub Releases with auto-update.
+3. Code signing (auto-update shipped in 1.2.1).
 4. Virtualized process table.

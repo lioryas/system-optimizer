@@ -34,6 +34,12 @@ contextBridge.exposeInMainWorld('api', {
   revealPath: (p) => call('revealPath', p),
   searchOnline: (q) => call('searchOnline', q),
   restartAsAdmin: () => call('restartAsAdmin'),
+  updateInfo: () => call('updateInfo'),
+  updateSetAuto: (on) => call('updateSetAuto', on),
+  updateCheck: () => call('updateCheck'),
+  updateDownload: () => call('updateDownload'),
+  updateInstall: () => call('updateInstall'),
+  onUpdate: on('update'),
   onLive: on('live'),
   onProcesses: on('processes'),
 });
