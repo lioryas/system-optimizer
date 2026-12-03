@@ -78,11 +78,11 @@
   <text class="t" x="664" y="361"><tspan font-weight="700">R3</tspan>  The app's own footprint</text>
   <circle class="open" cx="668" cy="375" r="4"/>
   <text class="s" x="678" y="379">Open · v1.3</text></g>
-  <g><title>R7: No update channel (Mitigating, opt-in updates)</title>
-  <rect class="card" x="407" y="292" width="221" height="44" rx="8"/>
-  <text class="t" x="419" y="310"><tspan font-weight="700">R7</tspan>  No update channel</text>
-  <circle class="mit" cx="423" cy="324" r="4"/>
-  <text class="s" x="433" y="328">Mitigating · opt-in updates</text></g>
+  <g><title>R7: No update channel (Mitigating, proven · signing next)</title>
+  <rect class="card" x="162" y="343" width="221" height="44" rx="8"/>
+  <text class="t" x="174" y="361"><tspan font-weight="700">R7</tspan>  No update channel</text>
+  <circle class="mit" cx="178" cy="375" r="4"/>
+  <text class="s" x="188" y="379">Mitigating · proven · signing next</text></g>
   <g><title>R8: Single maintainer (Accepted, docs)</title>
   <rect class="card" x="652" y="462" width="221" height="44" rx="8"/>
   <text class="t" x="664" y="480"><tspan font-weight="700">R8</tspan>  Single maintainer</text>
@@ -107,7 +107,7 @@
   <circle cx="949" cy="250" r="4.2" fill="none" class="cloring" stroke-width="1.6"/>
   <text class="b" x="963" y="254">Closed (R1, R5)</text>
   <text class="t" x="1142" y="254" text-anchor="end">2</text>
-  <rect class="card" x="925" y="308" width="235" height="188" rx="12"/>
+  <rect class="card" x="925" y="308" width="235" height="156" rx="12"/>
   <text class="h2" x="943" y="338">Act next</text>
   <text class="id" x="943" y="368">v1.3</text>
   <text class="b" x="995" y="368"><tspan font-weight="700">R2</tspan>  Code signing</text>
@@ -115,13 +115,11 @@
   <text class="b" x="995" y="400"><tspan font-weight="700">R3</tspan>  Slow sampling in tray</text>
   <text class="id" x="943" y="432">ongoing</text>
   <text class="b" x="995" y="432"><tspan font-weight="700">R4</tspan>  Review protected list</text>
-  <text class="id" x="943" y="464">v1.3</text>
-  <text class="b" x="995" y="464"><tspan font-weight="700">R7</tspan>  Test a real update</text>
-  <text class="s" x="925" y="520">Cell shade = severity</text>
-  <rect class="sev0" x="925" y="530" width="24" height="16" rx="4" stroke="rgba(128,128,128,.35)"/>
-  <rect class="sev1" x="953" y="530" width="24" height="16" rx="4" stroke="rgba(128,128,128,.35)"/>
-  <rect class="sev2" x="981" y="530" width="24" height="16" rx="4" stroke="rgba(128,128,128,.35)"/>
-  <rect class="sev3" x="1009" y="530" width="24" height="16" rx="4" stroke="rgba(128,128,128,.35)"/>
-  <rect class="sev4" x="1037" y="530" width="24" height="16" rx="4" stroke="rgba(128,128,128,.35)"/>
-  <text class="s" x="925" y="562">lower</text><text class="s" x="1061" y="562" text-anchor="end">higher</text>
+  <text class="s" x="925" y="488">Cell shade = severity</text>
+  <rect class="sev0" x="925" y="498" width="24" height="16" rx="4" stroke="rgba(128,128,128,.35)"/>
+  <rect class="sev1" x="953" y="498" width="24" height="16" rx="4" stroke="rgba(128,128,128,.35)"/>
+  <rect class="sev2" x="981" y="498" width="24" height="16" rx="4" stroke="rgba(128,128,128,.35)"/>
+  <rect class="sev3" x="1009" y="498" width="24" height="16" rx="4" stroke="rgba(128,128,128,.35)"/>
+  <rect class="sev4" x="1037" y="498" width="24" height="16" rx="4" stroke="rgba(128,128,128,.35)"/>
+  <text class="s" x="925" y="530">lower</text><text class="s" x="1061" y="530" text-anchor="end">higher</text>
 </svg>
